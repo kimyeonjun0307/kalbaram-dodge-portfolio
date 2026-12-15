@@ -1,2 +1,5 @@
 * text=auto
 *.png binary
+*.unityweb binary
+*.wasm binary
+*.data binary

@@ -1,0 +1,26 @@
+# 칼바람 회피 밸런스 표. 값만 고치면 게임이 바뀝니다. (거리 단위: 960x640 화면 픽셀)
+key,value,설명
+start_hp,3,시작 체력(하트 수)
+move_speed,250,이동 속도(픽셀/초)
+player_radius,9,플레이어 판정 반지름(그림 크기도 이 값에 맞춰짐. 12가 기본 크기)
+invincible_time,1.0,맞은 뒤 무적 시간(초)
+dash_distance,150,순간이동 거리
+dash_cooldown,10,순간이동 쿨타임(초)
+dash_invuln,0.25,순간이동 직후 무적(초)
+dash_input_window,0.05,방향키 두 개를 함께 누른 것으로 보는 시간(초)
+win_time,180,버티면 승리하는 시간(초)
+grace_time,2.5,시작 후 공격이 없는 시간(초)
+spawn_interval_start,0.85,시작 공격 간격(초)
+spawn_interval_min,0.24,가장 짧은 공격 간격(초)
+homing_turn_rate,1.9,도깨비불이 꺾는 속도(라디안/초)
+ring_min_distance,170,원진이 플레이어와 떨어지는 최소 거리
+laser_active_time,0.28,일섬이 판정을 가지는 시간(초)
+score_per_10s,100,10초 버틸 때마다 점수
+graze_score,5,아슬아슬 피하기 점수
+graze_range,14,아슬아슬 판정 거리
+hp_bonus,300,승리 시 남은 하트 1개당 점수
+heal_full_bonus,20,체력이 가득할 때 하트를 먹으면 주는 점수
+item_interval,11,아이템 등장 간격(초)
+item_life,8,아이템이 남아 있는 시간(초)
+item_pick_radius,16,아이템 줍는 거리
+shield_radius,30,방패가 탄을 막는 거리

@@ -1,0 +1,17 @@
+# 4회차 에셋 목록. 지금은 모두 코드로 그린 임시 도형(procedural)입니다.
+# 나중에 AI 이미지로 바꾸면 Assets/Art/asset_id.png 로 넣고 status를 done으로 바꿉니다.
+asset_id,type,used_in,size,transparent,status
+act_player_top,캐릭터,플레이어(삿갓 쓴 검객 위에서 본 모습),64x64,yes,procedural
+act_master_portrait,캐릭터,대사창 사부 얼굴,128x128,yes,procedural
+prj_shuriken,공격,A01 표창,64x64,yes,procedural
+prj_arrow,공격,A02 화살,64x24,yes,procedural
+prj_kunai,공격,A03 부채살,64x32,yes,procedural
+prj_ring_orb,공격,A04 원진,64x64,yes,procedural
+prj_ghost_fire,공격,A05 도깨비불,64x64,yes,procedural
+fx_laser,효과,A06 일섬,line,yes,procedural
+itm_star,아이템,I01 별,64x64,yes,procedural
+itm_heart,아이템,I02 하트,64x64,yes,procedural
+itm_shield,아이템,I03 방패,64x64,yes,procedural
+bg_moon_court,배경,달밤 수련장,960x640,no,procedural
+ui_heart,UI,체력 표시,64x64,yes,procedural
+ui_dash_ring,UI,순간이동 쿨타임,64x64,yes,procedural

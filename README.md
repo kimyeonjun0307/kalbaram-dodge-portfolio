@@ -5,6 +5,9 @@
 
 ![4단계 플레이](images/06-stage4.png)
 
+### ▶ [브라우저에서 바로 플레이하기](https://kimyeonjun0307.github.io/kalbaram-dodge-portfolio/play/)
+설치 없이 PC 브라우저(Chrome·Edge 권장)에서 바로 실행됩니다. 키보드가 필요해요. 화면을 한 번 클릭하면 소리가 켜집니다.
+
 ▶ **플레이 영상**: _(유튜브 링크 추가 예정)_
 
 ---
@@ -15,7 +18,7 @@
 |---|---|
 | 장르 | 탑다운 회피 액션 (3분 생존) |
 | 조작 | WASD 이동 · 방향키 순간이동(10초 쿨타임) |
-| 엔진 | Unity 6 (6000.3) · C# |
+| 엔진 | Unity 6 (6000.3) · C# · Windows / WebGL(브라우저) 빌드 |
 | 기간 | 교육 기간 중 개인 제작 |
 | 역할 | 기획 · 밸런스 판단 · 플레이테스트 · AI 작업 지시와 검증 |
 | 도구 | Claude Code (코드 작성 보조), Unity Test Runner |
@@ -93,9 +96,12 @@
 - [AI 작업 규칙 (CLAUDE.md)](docs/CLAUDE.md)
 
 ## 소스 코드
-소스 코드와 빌드는 출시 준비 중이라 비공개 저장소에서 관리합니다. 필요하시면 요청해 주세요.
+소스 코드는 별도 비공개 저장소에서 관리하며, 코드 리뷰가 필요하시면 열람 권한을 드립니다.
+
+## 사용한 글꼴
+게임 속 한글은 [나눔고딕](https://hangeul.naver.com/font)(SIL Open Font License 1.1)을 사용했습니다. 라이선스 전문: [`play/LICENSE-NanumGothic-OFL.txt`](play/LICENSE-NanumGothic-OFL.txt)
 
 ---
 
 © 2026 kimyeonjun0307. All rights reserved.
-이 저장소의 글·이미지·문서는 허락 없이 복제·배포할 수 없습니다.
+이 저장소의 글·이미지·문서·게임 빌드는 허락 없이 복제·배포할 수 없습니다. (나눔고딕 글꼴은 OFL을 따릅니다)

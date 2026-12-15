@@ -1,0 +1,29 @@
+# 소리 이름 규칙(5회차): bgm_ 배경음 / sfx_ 효과음 / jingle_ 짧은 결과 음악. 소리는 코드로 합성합니다.
+id,when,volume
+bgm_title,타이틀,0.45
+bgm_play,1단계 고요,0.45
+bgm_stage2,2~3단계(더 빠르고 북 추가),0.45
+bgm_stage3,4단계(긴장 음계·베이스 강하게),0.45
+bgm_stage4,5~6단계(가장 빠르고 높게),0.48
+bgm_danger,체력 1칸(1초 동안 서서히 바뀜),0.5
+sfx_ui_click,메뉴 선택,0.6
+sfx_game_start,게임 시작,0.7
+sfx_dash,순간이동,0.7
+sfx_dash_fail,쿨타임 중 순간이동 시도,0.5
+sfx_dash_ready,순간이동 다시 사용 가능,0.6
+sfx_player_hit,맞음,0.9
+sfx_graze,아슬아슬 피함,0.35
+sfx_item_star,별 획득,0.7
+sfx_item_heart,하트 획득,0.7
+sfx_item_shield,방패 획득,0.7
+sfx_shield_block,방패가 탄을 막음,0.4
+sfx_score_tick,10초 점수,0.4
+sfx_time_warning,남은 10초 매초,0.5
+sfx_warning,새 공격 등장,0.6
+sfx_stage_up,단계 상승,0.7
+sfx_laser_charge,일섬 예고,0.5
+sfx_laser,일섬 발사,0.7
+sfx_ring_burst,원진 폭발,0.6
+sfx_danger,체력 1칸,0.7
+jingle_win,승리,0.8
+jingle_lose,패배,0.8

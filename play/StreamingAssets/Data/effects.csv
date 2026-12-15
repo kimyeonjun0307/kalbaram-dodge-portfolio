@@ -1,0 +1,5 @@
+# type: score=점수 더하기 / heal=체력 회복(최대 start_hp) / shield=value초 동안 탄을 막음
+effect_id,type,value
+E1,score,50
+E2,heal,1
+E3,shield,3

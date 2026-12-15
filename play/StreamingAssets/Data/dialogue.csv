@@ -1,0 +1,15 @@
+# trigger: intro=시작 컷신(순서대로) / tutorial=첫 1분 안내 / event=상황 대사 / result=결과 화면
+# duration: 0이면 조건을 만족할 때까지 계속 보임
+id,trigger,speaker,text,duration
+intro_1,intro,사부,제자야. 오늘 수련은 칼바람 3분이다.,0
+intro_2,intro,사부,사방에서 날아오는 칼을 전부 피해 보거라.,0
+intro_3,intro,사부,준비되면 시작하자. 몸이 먼저 기억하게 해라.,0
+tut_move,tutorial,사부,W A S D 로 움직여 보거라.,0
+tut_move_ok,tutorial,사부,좋다! 그 감각이다.,1.5
+tut_dash,tutorial,사부,방향키로 짧게 순간이동할 수 있다. 10초에 한 번뿐이다.,0
+tut_dash_ok,tutorial,사부,잘했다! 위급할 때 아껴 써라.,1.8
+tut_go,tutorial,사부,이제 진짜다. 버텨라!,2.5
+first_hit,event,사부,하트가 줄었다. 다 잃으면 끝이다.,2.5
+danger,event,사부,한 칸 남았다! 침착해라!,2.5
+win,result,사부,3분을 버텼구나. 훌륭하다!,0
+lose,result,사부,괜찮다. 다시 해 보자.,0
