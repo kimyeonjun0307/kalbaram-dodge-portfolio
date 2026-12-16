@@ -1,0 +1,10 @@
+{
+  "name": "닌자의 길",
+  "short_name": "닌자의 길",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [{ "src": "icon.png", "sizes": "128x128", "type": "image/png" }]
+}
