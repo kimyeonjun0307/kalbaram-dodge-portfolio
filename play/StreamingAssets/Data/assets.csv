@@ -1,8 +1,9 @@
-# 4회차 에셋 목록. 지금은 모두 코드로 그린 임시 도형(procedural)입니다.
+# 4회차 에셋 목록. procedural = 코드로 그린 수묵화(InkArt), done = 그림 파일(ArtSource → 칼바람/6. 그림 가져오기)
 # 나중에 AI 이미지로 바꾸면 Assets/Art/asset_id.png 로 넣고 status를 done으로 바꿉니다.
 asset_id,type,used_in,size,transparent,status
 act_player_top,캐릭터,플레이어(삿갓 쓴 검객 위에서 본 모습),64x64,yes,procedural
-act_master_portrait,캐릭터,대사창 사부 얼굴,128x128,yes,procedural
+act_master_portrait,캐릭터,대사창 사부 얼굴 (Google Gemini 일러스트 · 배경 제거),256x256,yes,done
+act_hero_portrait,캐릭터,첫 화면 주인공 (Google Gemini 일러스트 · 배경 제거),768x768,yes,done
 prj_shuriken,공격,A01 표창,64x64,yes,procedural
 prj_arrow,공격,A02 화살,64x24,yes,procedural
 prj_kunai,공격,A03 부채살,64x32,yes,procedural
@@ -14,4 +15,6 @@ itm_heart,아이템,I02 하트,64x64,yes,procedural
 itm_shield,아이템,I03 방패,64x64,yes,procedural
 bg_moon_court,배경,달밤 수련장,960x640,no,procedural
 ui_heart,UI,체력 표시,64x64,yes,procedural
-ui_dash_ring,UI,순간이동 쿨타임,64x64,yes,procedural
+ui_dash_ring,UI,바꿔치기 쿨타임,64x64,yes,procedural
+fx_log_decoy,효과,바꿔치기 통나무 (위에서 본 모습),128x48,yes,procedural
+fx_smoke_puff,효과,바꿔치기 연기,64x64,yes,procedural

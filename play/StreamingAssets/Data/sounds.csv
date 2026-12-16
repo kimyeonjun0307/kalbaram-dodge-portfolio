@@ -8,15 +8,17 @@ bgm_stage4,5~6단계(가장 빠르고 높게),0.48
 bgm_danger,체력 1칸(1초 동안 서서히 바뀜),0.5
 sfx_ui_click,메뉴 선택,0.6
 sfx_game_start,게임 시작,0.7
-sfx_dash,순간이동,0.7
-sfx_dash_fail,쿨타임 중 순간이동 시도,0.5
-sfx_dash_ready,순간이동 다시 사용 가능,0.6
+sfx_dash,바꿔치기 펑,0.75
+sfx_dash_fail,쿨타임 중 바꿔치기 시도,0.5
+sfx_dash_ready,바꿔치기 다시 사용 가능,0.6
 sfx_player_hit,맞음,0.9
 sfx_graze,아슬아슬 피함,0.35
 sfx_item_star,별 획득,0.7
 sfx_item_heart,하트 획득,0.7
 sfx_item_shield,방패 획득,0.7
 sfx_shield_block,방패가 탄을 막음,0.4
+sfx_log_hit,통나무에 탄이 박힘,0.7
+sfx_log_gone,통나무가 연기로 사라짐,0.45
 sfx_score_tick,10초 점수,0.4
 sfx_time_warning,남은 10초 매초,0.5
 sfx_warning,새 공격 등장,0.6

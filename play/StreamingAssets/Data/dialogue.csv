@@ -7,8 +7,8 @@ intro_3,intro,사부,준비되면 시작하자. 몸이 먼저 기억하게 해�
 tut_move,tutorial,사부,W A S D 로 움직여 보거라.,0
 tut_move_touch,tutorial,사부,화면 왼쪽을 끌어서 움직여 보거라.,0
 tut_move_ok,tutorial,사부,좋다! 그 감각이다.,1.5
-tut_dash,tutorial,사부,방향키로 짧게 순간이동할 수 있다. 10초에 한 번뿐이다.,0
-tut_dash_touch,tutorial,사부,오른쪽 버튼을 밀었다 떼면 그쪽으로 순간이동한다. 10초에 한 번뿐이다.,0
+tut_dash,tutorial,사부,방향키로 바꿔치기를 써 보거라. 통나무를 남기고 몸을 뺀다. 10초에 한 번뿐이다.,0
+tut_dash_touch,tutorial,사부,오른쪽 버튼을 밀었다 떼면 통나무를 남기고 그쪽으로 몸을 뺀다. 10초에 한 번뿐이다.,0
 tut_dash_ok,tutorial,사부,잘했다! 위급할 때 아껴 써라.,1.8
 tut_go,tutorial,사부,이제 진짜다. 버텨라!,2.5
 first_hit,event,사부,하트가 줄었다. 다 잃으면 끝이다.,2.5

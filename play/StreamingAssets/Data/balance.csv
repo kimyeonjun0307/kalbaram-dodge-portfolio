@@ -4,9 +4,9 @@ start_hp,3,시작 체력(하트 수)
 move_speed,250,이동 속도(픽셀/초)
 player_radius,9,플레이어 판정 반지름(그림 크기도 이 값에 맞춰짐. 12가 기본 크기)
 invincible_time,1.0,맞은 뒤 무적 시간(초)
-dash_distance,150,순간이동 거리
-dash_cooldown,10,순간이동 쿨타임(초)
-dash_invuln,0.25,순간이동 직후 무적(초)
+dash_distance,125,바꿔치기 거리
+dash_cooldown,10,바꿔치기 쿨타임(초)
+dash_invuln,0.25,바꿔치기 직후 무적(초)
 dash_input_window,0.05,방향키 두 개를 함께 누른 것으로 보는 시간(초)
 win_time,180,버티면 승리하는 시간(초)
 grace_time,2.5,시작 후 공격이 없는 시간(초)
@@ -26,4 +26,8 @@ item_pick_radius,16,아이템 줍는 거리
 shield_radius,30,방패가 탄을 막는 거리
 touch_stick_radius,70,터치 조이스틱 최대 반경(UI 단위 · 960x640 기준)
 touch_deadzone,0.15,조이스틱 이 비율 안쪽은 정지
-touch_dash_flick_min,30,순간이동 버튼을 이만큼 밀어야 방향 선택(아니면 이동 방향)
+touch_dash_flick_min,30,바꿔치기 버튼을 이만큼 밀어야 방향 선택(아니면 이동 방향)
+log_life,1.4,바꿔치기 통나무가 남아 있는 시간(초)
+log_radius,18,통나무에 탄이 박히는 거리
+log_knockback,0.5,박힌 탄의 속도 중 통나무를 미는 비율
+log_drag,1.6,밀려난 통나무가 느려지는 정도(초당)

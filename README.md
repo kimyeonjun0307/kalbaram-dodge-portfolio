@@ -3,7 +3,7 @@
 > 달밤의 수련장에서 사방 360°로 날아오는 칼바람을 **3분 동안 피하는** 탑다운 회피 액션
 > Unity 6 · Windows · Claude Code와 협업한 개인 프로젝트 (AI 융합 게임제작 스킬업 교육, 부산콘텐츠아카데미)
 
-![4단계 플레이](images/06-stage4.png)
+![첫 화면](images/01-title.png)
 
 ### ▶ [브라우저에서 바로 플레이하기](https://kimyeonjun0307.github.io/kalbaram-dodge-portfolio/play/)
 설치 없이 브라우저에서 바로 실행됩니다. **PC는 키보드, 휴대폰은 터치**로 플레이할 수 있어요(휴대폰은 가로로). 화면을 한 번 누르면 소리가 켜집니다.
@@ -17,30 +17,30 @@
 | | |
 |---|---|
 | 장르 | 탑다운 회피 액션 (3분 생존) |
-| 조작 | PC: WASD 이동 · 방향키 순간이동(10초 쿨타임) / 휴대폰: 떠 있는 조이스틱 · 밀어서 방향 고르는 순간이동 버튼 |
+| 조작 | PC: WASD 이동 · 방향키 바꿔치기(10초 쿨타임) / 휴대폰: 떠 있는 조이스틱 · 밀어서 방향 고르는 바꿔치기 버튼 |
 | 엔진 | Unity 6 (6000.3) · C# · Windows / WebGL(브라우저) 빌드 |
 | 기간 | 교육 기간 중 개인 제작 |
 | 역할 | 기획 · 밸런스 판단 · 플레이테스트 · AI 작업 지시와 검증 |
 | 도구 | Claude Code (코드 작성 보조), Unity Test Runner |
-| 검증 | 명세서 기반 자동 테스트 **50개 전부 통과** · 봇 20판 밸런스 시뮬레이션 |
+| 검증 | 명세서 기반 자동 테스트 **54개 전부 통과** · 봇 20판 밸런스 시뮬레이션 |
 
 ## 핵심 재미
 
 - **아슬아슬함** — 탄을 스치듯 피하면 보너스 점수
-- **비장의 한 수** — 10초에 한 번뿐인 순간이동, 언제 쓰느냐가 실력
+- **비장의 한 수, 바꿔치기** — 10초에 한 번. 펑 하고 몸을 빼면 원래 자리에 통나무가 남아, 날아오던 표창·화살이 대신 박힌 채 날아감
 - **점점 거세지는 바람** — 공격 6종이 차례로 등장하고, 6단계에 걸쳐 양(×4)과 속도(×1.45)가 늘어남
 - **긴장되는 음악** — 같은 멜로디가 단계마다 빨라지고 북·베이스가 더해지며, 체력이 1칸이면 위기 곡으로 바뀜
 - **오락실식 명예의 전당** — 이니셜 3글자, TOP 10, 내 순위
 
-| 타이틀 | 사부 컷신 | 첫 1분 튜토리얼 |
+| 명예의 전당 창 | 사부 컷신 | 첫 1분 튜토리얼 |
 |---|---|---|
-| ![](images/01-title.png) | ![](images/02-cutscene.png) | ![](images/03-tutorial.png) |
-| **2단계 · 바람** | **3단계 · 돌풍** | **4단계 · 폭풍** |
-| ![](images/04-stage2.png) | ![](images/05-stage3.png) | ![](images/06-stage4.png) |
+| ![](images/13-title-hall.png) | ![](images/02-cutscene.png) | ![](images/03-tutorial.png) |
+| **2단계 · 바람** | **3단계 · 돌풍** | **바꿔치기 — 통나무에 박힌 표창·화살** |
+| ![](images/04-stage2.png) | ![](images/05-stage3.png) | ![](images/11-kawarimi-log.png) |
 | **이니셜 입력** | **명예의 전당** | **Claude Code와 작업** |
 | ![](images/07-name-entry.png) | ![](images/08-hall-of-fame.png) | ![](images/09-claude-code.png) |
 
-**휴대폰 화면** — 왼쪽은 닿은 자리에 생기는 조이스틱, 오른쪽은 밀어서 방향을 고르는 순간이동 버튼
+**휴대폰 화면** — 왼쪽은 닿은 자리에 생기는 조이스틱, 오른쪽은 밀어서 방향을 고르는 바꿔치기 버튼
 
 ![휴대폰 터치 조작](images/10-mobile-touch.png)
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 ```mermaid
 flowchart LR
     Spec["명세서<br/>정상 · 경계 · 예외"] --> Data["데이터 표<br/>수치는 csv에"]
-    Data --> Test["자동 테스트<br/>50개"]
+    Data --> Test["자동 테스트<br/>54개"]
     Test --> Sim["봇 20판 측정<br/>같은 시드"]
     Sim --> Decide["결정 기록<br/>값 하나만 바꿈"]
     Decide --> Play["사람이 플레이<br/>최종 판단"]
@@ -94,14 +94,14 @@ flowchart LR
 flowchart LR
     CSV[("데이터 표<br/>balance · attacks · waves<br/>items · effects · dialogue · sounds")] --> GD["GameData<br/>표 읽기"]
 
-    KB["키보드"] --> IN["InputState<br/>이동 · 순간이동"]
+    KB["키보드"] --> IN["InputState<br/>이동 · 바꿔치기"]
     TC["터치<br/>TouchController"] --> IN
     BOT["밸런스 봇"] --> IN
 
     GD --> SIM["GameSim<br/>게임 규칙 (화면 없음)"]
     IN --> SIM
 
-    SIM -- "사건: 맞음 · 순간이동 · 단계 상승 …" --> VIEW["GameRunner<br/>그림 · UI · 소리"]
+    SIM -- "사건: 맞음 · 바꿔치기 · 통나무에 박힘 · 단계 상승 …" --> VIEW["GameRunner<br/>그림 · UI · 소리"]
     SIM --> TEST["Edit Mode 테스트"]
     SIM --> BAL["BalanceSimulator<br/>봇 20판 측정"]
     SIM --> LOG["playlog.csv · 명예의 전당"]
@@ -116,13 +116,13 @@ flowchart LR
 → [`attacks.csv`](docs/attacks.csv) · [`waves.csv`](docs/waves.csv)
 
 ### 3. 명세서 = 테스트
-기능 11개마다 **정상 · 경계 · 예외** 케이스를 쓰고, 그대로 Edit Mode 테스트로 옮겼습니다. → [명세서](docs/명세서.md) · [테스트 결과](docs/테스트결과.md)
+기능 12개마다 **정상 · 경계 · 예외** 케이스를 쓰고, 그대로 Edit Mode 테스트로 옮겼습니다. → [명세서](docs/명세서.md) · [테스트 결과](docs/테스트결과.md)
 
 처음 돌렸을 때 **2개가 실패**했고, 기대값은 그대로 둔 채 원인을 찾았습니다.
 
 | 실패 | 원인 | 조치 |
 |---|---|---|
-| 순간이동이 10초가 지나도 1프레임 늦게 풀림 | 소수점 오차 (10 − 9.9 − 0.1 ≠ 0) | 코드 수정 |
+| 순간이동(지금의 바꿔치기)이 10초가 지나도 1프레임 늦게 풀림 | 소수점 오차 (10 − 9.9 − 0.1 ≠ 0) | 코드 수정 |
 | 승리 점수가 50점 더 나옴 | 테스트 도중 별 아이템이 같은 프레임에 주워짐 (로그로 확인: 별@160.6초) | 테스트 준비 코드 수정 (기대값 유지) |
 
 ### 4. 밸런스는 느낌이 아니라 측정으로
@@ -157,8 +157,11 @@ flowchart LR
 ## 소스 코드
 소스 코드는 별도 비공개 저장소에서 관리하며, 코드 리뷰가 필요하시면 열람 권한을 드립니다.
 
-## 사용한 글꼴
-게임 속 한글은 [나눔고딕](https://hangeul.naver.com/font)(SIL Open Font License 1.1)을 사용했습니다. 라이선스 전문: [`play/LICENSE-NanumGothic-OFL.txt`](play/LICENSE-NanumGothic-OFL.txt)
+## 그림과 글꼴
+- **배경·캐릭터(위에서 본 모습)·아이템·UI 장식**: 외부 그림 없이 코드로 그린 수묵화 (`InkArt`). UI 스타일은 Google Gemini로 만든 시안을 참고했습니다.
+- **사부·주인공 일러스트**: Google Gemini로 생성한 그림을 Unity 에디터 도구로 배경만 지워 사용했습니다 (`칼바람 > 6. 그림 가져오기`).
+- **제목 붓글씨**: [나눔손글씨 붓](https://hangeul.naver.com/font)(SIL Open Font License 1.1)
+- **본문 한글**: [나눔고딕](https://hangeul.naver.com/font)(SIL Open Font License 1.1)을 사용했습니다. 라이선스 전문: [`play/LICENSE-NanumGothic-OFL.txt`](play/LICENSE-NanumGothic-OFL.txt)
 
 ---
 
