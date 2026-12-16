@@ -7,7 +7,7 @@ bgm_stage3,3단계 (조가 오르고 쿵 추가),0.45
 bgm_stage4,4단계 (북 · 대금 옥타브),0.47
 bgm_stage5,5단계 (꽹과리 · 조가 더 오름),0.48
 bgm_stage6,6단계 마지막 고비 (모든 악기 · 가장 빠르게),0.5
-bgm_danger,체력 1칸 (어두운 음계 · 심장 박동 북),0.5
+bgm_danger,체력 1칸 긴박 레이어 (지금 곡 위에 심장 박동 · 떨림을 겹치고 곡이 살짝 빨라짐),0.6
 sfx_ui_click,메뉴 선택,0.6
 sfx_game_start,게임 시작,0.7
 sfx_dash,바꿔치기 펑,0.75
@@ -24,7 +24,7 @@ sfx_log_gone,통나무가 연기로 사라짐,0.45
 sfx_score_tick,10초 점수,0.4
 sfx_time_warning,남은 10초 매초,0.5
 sfx_warning,새 공격 등장,0.6
-sfx_stage_up,단계 상승 (징 + 꽹과리),0.75
+sfx_stage_up,단계 상승 (장구가 빨라지다 징!),0.8
 sfx_laser_charge,일섬 예고,0.5
 sfx_laser,일섬 발사,0.7
 sfx_arrow,화살 샥,0.6
