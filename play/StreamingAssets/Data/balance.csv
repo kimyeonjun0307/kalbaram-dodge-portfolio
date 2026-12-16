@@ -24,3 +24,6 @@ item_interval,11,아이템 등장 간격(초)
 item_life,8,아이템이 남아 있는 시간(초)
 item_pick_radius,16,아이템 줍는 거리
 shield_radius,30,방패가 탄을 막는 거리
+touch_stick_radius,70,터치 조이스틱 최대 반경(UI 단위 · 960x640 기준)
+touch_deadzone,0.15,조이스틱 이 비율 안쪽은 정지
+touch_dash_flick_min,30,순간이동 버튼을 이만큼 밀어야 방향 선택(아니면 이동 방향)
