@@ -1,0 +1,11 @@
+# 솔로 공격 표. 단계 곡의 솔로가 나오는 동안 평소 공격은 멈추고, 솔로 음표에 맞춰 이 공격만 나옵니다. (나머지 시간은 평소대로)
+# wave: 단계(waves.csv) / chunk: S = 첫 솔로, T = 두 번째 솔로 / attack: 쓰는 공격(attacks.csv)
+# mode: shuriken=표창만(음높이 따라 나오는 자리가 돎) · fire_arrow=불화살만(음에 맞춰 발사) · spiral=나선 · twin_spiral=쌍나선 · flower=꽃잎 부채 · storm=세 갈래 회오리
+# min_gap: 공격 사이 최소 간격(초). 작을수록 촘촘 = 어려움
+id,wave,chunk,name,mode,attack,min_gap
+S1,W2,S,표창 난무,shuriken,A01,0.3
+S2,W3,S,불화살 비,fire_arrow,A02,0.5
+S3,W4,S,회오리 표창,spiral,A01,0.2
+S4,W4,T,쌍회오리,twin_spiral,A01,0.3
+S5,W5,S,꽃잎 칼날,flower,A03,0.5
+S6,W6,S,마지막 폭풍,storm,A01,0.26
