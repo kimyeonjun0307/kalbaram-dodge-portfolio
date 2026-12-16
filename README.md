@@ -195,7 +195,7 @@ flowchart LR
 ## 그림과 글꼴
 - **배경·캐릭터(위에서 본 모습)·아이템·UI 장식**: 외부 그림 없이 코드로 그린 수묵화 (`InkArt`). UI 스타일은 Google Gemini로 만든 시안을 참고했습니다.
 - **사부·주인공 일러스트**: Google Gemini로 생성한 그림을 Unity 에디터 도구로 배경만 지워 사용했습니다 (`칼바람 > 6. 그림 가져오기`).
-- **제목 붓글씨**: [나눔손글씨 붓](https://hangeul.naver.com/font)(SIL Open Font License 1.1)
+- **제목 붓글씨**: [나눔손글씨 붓](https://hangeul.naver.com/font)(SIL Open Font License 1.1) — 불러오는 화면에는 필요한 글자만 잘라 낸 작은 글꼴 파일을 씀
 - **본문 한글**: [나눔고딕](https://hangeul.naver.com/font)(SIL Open Font License 1.1)을 사용했습니다. 라이선스 전문: [`play/LICENSE-NanumGothic-OFL.txt`](play/LICENSE-NanumGothic-OFL.txt)
 
 ---
