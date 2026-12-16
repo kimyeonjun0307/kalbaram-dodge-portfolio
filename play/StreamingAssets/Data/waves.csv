@@ -3,7 +3,7 @@
 id,from_time,name,burst,speed_mult,bgm
 W1,0,고요,1.0,1.00,bgm_play
 W2,45,바람,1.6,1.08,bgm_stage2
-W3,75,돌풍,2.2,1.16,bgm_stage2
-W4,105,폭풍,2.8,1.25,bgm_stage3
-W5,140,칼바람,3.4,1.35,bgm_stage4
-W6,165,마지막 고비,4.0,1.45,bgm_stage4
+W3,75,돌풍,2.2,1.16,bgm_stage3
+W4,105,폭풍,2.8,1.25,bgm_stage4
+W5,140,칼바람,3.4,1.35,bgm_stage5
+W6,165,마지막 고비,4.0,1.45,bgm_stage6

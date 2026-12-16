@@ -2,7 +2,7 @@
 key,value,설명
 start_hp,3,시작 체력(하트 수)
 move_speed,250,이동 속도(픽셀/초)
-player_radius,9,플레이어 판정 반지름(그림 크기도 이 값에 맞춰짐. 12가 기본 크기)
+player_radius,7,플레이어 판정 반지름(그림 크기도 이 값에 맞춰짐. 12가 기본 크기)
 invincible_time,1.0,맞은 뒤 무적 시간(초)
 dash_distance,125,바꿔치기 거리
 dash_cooldown,10,바꿔치기 쿨타임(초)

@@ -1,11 +1,13 @@
 # 소리 이름 규칙(5회차): bgm_ 배경음 / sfx_ 효과음 / jingle_ 짧은 결과 음악. 소리는 코드로 합성합니다.
 id,when,volume
-bgm_title,타이틀,0.45
-bgm_play,1단계 고요,0.45
-bgm_stage2,2~3단계(더 빠르고 북 추가),0.45
-bgm_stage3,4단계(긴장 음계·베이스 강하게),0.45
-bgm_stage4,5~6단계(가장 빠르고 높게),0.48
-bgm_danger,체력 1칸(1초 동안 서서히 바뀜),0.5
+bgm_title,타이틀 (대금 독주 + 가야금 · 달밤),0.5
+bgm_play,1단계 고요 (대금 + 가야금),0.45
+bgm_stage2,2단계 (장구 덩·덕 추가),0.45
+bgm_stage3,3단계 (조가 오르고 쿵 추가),0.45
+bgm_stage4,4단계 (북 · 대금 옥타브),0.47
+bgm_stage5,5단계 (꽹과리 · 조가 더 오름),0.48
+bgm_stage6,6단계 마지막 고비 (모든 악기 · 가장 빠르게),0.5
+bgm_danger,체력 1칸 (어두운 음계 · 심장 박동 북),0.5
 sfx_ui_click,메뉴 선택,0.6
 sfx_game_start,게임 시작,0.7
 sfx_dash,바꿔치기 펑,0.75
@@ -22,9 +24,10 @@ sfx_log_gone,통나무가 연기로 사라짐,0.45
 sfx_score_tick,10초 점수,0.4
 sfx_time_warning,남은 10초 매초,0.5
 sfx_warning,새 공격 등장,0.6
-sfx_stage_up,단계 상승,0.7
+sfx_stage_up,단계 상승 (징 + 꽹과리),0.75
 sfx_laser_charge,일섬 예고,0.5
 sfx_laser,일섬 발사,0.7
+sfx_arrow,화살 샥,0.6
 sfx_ring_burst,원진 폭발,0.6
 sfx_danger,체력 1칸,0.7
 jingle_win,승리,0.8
