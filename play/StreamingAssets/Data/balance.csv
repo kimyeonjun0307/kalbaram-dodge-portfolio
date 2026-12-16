@@ -15,7 +15,7 @@ spawn_interval_min,0.24,가장 짧은 공격 간격(초)
 homing_turn_rate,1.9,도깨비불이 꺾는 속도(라디안/초)
 ring_min_distance,170,원진이 플레이어와 떨어지는 최소 거리
 laser_active_time,0.28,일섬이 판정을 가지는 시간(초)
-score_per_10s,100,10초 버틸 때마다 점수
+score_per_sec,10,1초 버틸 때마다 점수 (3분 = 1800점)
 graze_score,5,아슬아슬 피하기 점수
 graze_range,14,아슬아슬 판정 거리
 hp_bonus,300,승리 시 남은 하트 1개당 점수
