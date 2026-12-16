@@ -32,6 +32,13 @@
       #bar { width: min(320px, 60vw); height: 6px; margin-top: 28px; border: 1px solid #C9A65A; border-radius: 4px; overflow: hidden;
              background: rgba(11,18,32,0.7); box-shadow: 0 0 10px rgba(201,166,90,0.35); }
       #bar-full { width: 0%; height: 100%; background: linear-gradient(90deg, #C08E3E, #FFF2C8); transition: width 0.2s; }
+      #tip { font-family: "NinjaGothic", "Nanum Gothic", sans-serif; color: #e9e2cf; font-size: clamp(14px, 2.6vmin, 17px);
+             margin-top: 26px; min-height: 1.5em; max-width: 80%; text-align: center; text-shadow: 0 1px 3px #000;
+             transition: opacity 0.4s; }
+      #start { font-family: "NinjaGothic", "Nanum Gothic", sans-serif; color: #fde047; font-size: clamp(16px, 3vmin, 20px);
+               margin-top: 14px; display: none; animation: blink 1.2s ease-in-out infinite; }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      #loading.ready { cursor: pointer; }
       #pct { font-family: "NinjaGothic", "Nanum Gothic", sans-serif; color: #C9A65A; font-size: 13px; margin-top: 10px; letter-spacing: 0.05em; }
       .chip { position: fixed; z-index: 900; background: rgba(11,18,32,0.85); border: 2px solid #fde047; color: #fde047;
               border-radius: 10px; font-size: 14px; padding: 6px 10px; cursor: pointer; user-select: none; -webkit-user-select: none; }
@@ -51,12 +58,15 @@
         <div class="s">사방에서 날아오는 표창을 3분 동안 버텨라</div>
         <div id="bar"><div id="bar-full"></div></div>
         <div id="pct">수련장으로 들어가는 중 0%</div>
+        <div id="tip"></div>
+        <div id="start"></div>
       </div>
       <div id="desk-fs"><span id="desk-fs-btn">⛶ 전체 화면</span></div>
     </div>
     <div id="fs-btn" class="chip">⛶ 전체 화면</div>
     <div id="ios-tip" class="chip">아이폰: 공유 버튼 → <b>홈 화면에 추가</b>로 열면 주소창 없이 꽉 찬 화면이에요 ✕</div>
     <div id="warn"></div>
+    <script src="TemplateData/tips.js"></script>
     <script>
       var canvas = document.querySelector("#unity-canvas");
       var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
@@ -64,6 +74,7 @@
       var standalone = window.matchMedia("(display-mode: fullscreen)").matches || window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
       var root = document.documentElement;
       var canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+      var first = false;
       function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
 
       // 휴대폰: 주소창을 숨기려고 전체 화면 + 가로 고정. 브라우저 규칙상 "화면을 누른 순간"에만 됨
@@ -81,7 +92,7 @@
       if (isMobile) {
         document.body.className = "mobile";
         document.getElementById("desk-fs").style.display = "none";
-        var first = true;
+        first = true;
         var onFirstTouch = function () {
           // 이름 입력칸을 누를 때는 전체 화면으로 바꾸지 않음(키보드가 먼저)
           if (document.activeElement && document.activeElement.id === "ninja-name-input") return;
@@ -122,6 +133,40 @@
         showBanner: showBanner,
       };
 
+      // 불러오는 동안 문구를 4.5초마다 바꿈. 다 불러오면 "눌러서 시작" → 누르면 넘어감
+      // (휴대폰은 이 한 번의 터치로 전체 화면과 소리가 같이 켜짐)
+      var tips = (window.NINJA_TIPS || []).slice();
+      for (var i = tips.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tt = tips[i]; tips[i] = tips[j]; tips[j] = tt; }
+      var tipIdx = 0, tipEl = document.getElementById("tip");
+      function nextTip() {
+        if (!tips.length) return;
+        tipEl.style.opacity = 0;
+        setTimeout(function () { tipEl.textContent = tips[tipIdx++ % tips.length]; tipEl.style.opacity = 1; }, 400);
+      }
+      nextTip();
+      var tipTimer = setInterval(nextTip, 4500);
+      function onReady() {
+        var ld = document.getElementById("loading"), st = document.getElementById("start");
+        document.getElementById("bar").style.display = "none";
+        document.getElementById("pct").style.display = "none";
+        st.textContent = isMobile ? "화면을 눌러 시작" : "클릭하거나 아무 키나 눌러 시작";
+        st.style.display = "block";
+        ld.className = "ready";
+        var done = false;
+        var go = function (e) {
+          if (done) return; done = true;
+          if (e) { e.preventDefault(); e.stopPropagation(); } // 시작용 키가 게임으로 넘어가지 않게
+          clearInterval(tipTimer);
+          if (isMobile) { first = false; goFullscreen(); }
+          ld.style.transition = "opacity 0.35s"; ld.style.opacity = 0;
+          setTimeout(function () { ld.style.display = "none"; canvas.focus(); }, 360);
+          window.removeEventListener("keydown", go, true);
+        };
+        ld.addEventListener("click", go);
+        ld.addEventListener("touchend", go);
+        window.addEventListener("keydown", go, true);
+      }
+
       var script = document.createElement("script");
       script.src = buildUrl + "/WebGL.loader.js";
       script.onload = function () {
@@ -129,7 +174,7 @@
           document.getElementById("bar-full").style.width = 100 * p + "%";
           document.getElementById("pct").textContent = "수련장으로 들어가는 중 " + Math.round(100 * p) + "%";
         }).then(function (unityInstance) {
-          document.getElementById("loading").style.display = "none";
+          onReady();
           document.getElementById("desk-fs-btn").onclick = function () { unityInstance.SetFullscreen(1); };
         }).catch(function (message) { alert(message); });
       };
