@@ -46,15 +46,70 @@
 
 <sub>게임 화면 캡처는 게임에 넣은 자동 촬영 모드로 찍었습니다(봇이 플레이, 이름 "BOT").</sub>
 
+### 화면 흐름
+
+```mermaid
+stateDiagram-v2
+    state "타이틀 (뒤에서 봇이 데모 플레이)" as Title
+    state "사부 컷신" as Intro
+    state "플레이 (3분)" as Play
+    state "일시정지" as Pause
+    state "이니셜 입력" as Name
+    state "결과 · 명예의 전당" as Result
+
+    [*] --> Title
+    Title --> Intro: 첫 판
+    Title --> Play: 두 번째 판부터
+    Intro --> Play
+    Play --> Pause: P · Esc · II 버튼
+    Pause --> Play: 계속
+    Play --> Name: 끝 (10위 안)
+    Play --> Result: 끝 (10위 밖)
+    Name --> Result: 확정
+    Result --> Play: 다시하기
+    Result --> Title: 타이틀
+```
+
 ---
 
 ## 어떻게 만들었나 — "AI가 됐다고 하면, 한 칸 더 올라가 확인한다"
 
 교육에서 배운 **명세서 → 데이터 표 → 자동 테스트 → 측정 → 개선** 흐름을 그대로 적용했습니다.
 
+```mermaid
+flowchart LR
+    Spec["명세서<br/>정상 · 경계 · 예외"] --> Data["데이터 표<br/>수치는 csv에"]
+    Data --> Test["자동 테스트<br/>50개"]
+    Test --> Sim["봇 20판 측정<br/>같은 시드"]
+    Sim --> Decide["결정 기록<br/>값 하나만 바꿈"]
+    Decide --> Play["사람이 플레이<br/>최종 판단"]
+    Play -- "고칠 것" --> Spec
+```
+
 ### 1. 프로토타입 → Unity
 아이디어를 HTML로 빠르게 확인한 뒤 Unity로 옮겼습니다.
 옮길 때 **게임 규칙(`GameSim`)을 화면과 분리**해서, 같은 규칙을 자동 테스트와 밸런스 봇이 화면 없이 그대로 돌릴 수 있게 했습니다.
+
+```mermaid
+flowchart LR
+    CSV[("데이터 표<br/>balance · attacks · waves<br/>items · effects · dialogue · sounds")] --> GD["GameData<br/>표 읽기"]
+
+    KB["키보드"] --> IN["InputState<br/>이동 · 순간이동"]
+    TC["터치<br/>TouchController"] --> IN
+    BOT["밸런스 봇"] --> IN
+
+    GD --> SIM["GameSim<br/>게임 규칙 (화면 없음)"]
+    IN --> SIM
+
+    SIM -- "사건: 맞음 · 순간이동 · 단계 상승 …" --> VIEW["GameRunner<br/>그림 · UI · 소리"]
+    SIM --> TEST["Edit Mode 테스트"]
+    SIM --> BAL["BalanceSimulator<br/>봇 20판 측정"]
+    SIM --> LOG["playlog.csv · 명예의 전당"]
+```
+
+- 규칙이 화면에 의존하지 않아서, **테스트·봇·실제 게임이 똑같은 코드**를 씁니다.
+- 입력은 키보드·터치·봇 모두 같은 `InputState`로 바뀌어 들어가서, 휴대폰 조작을 넣을 때 규칙 코드는 한 줄도 바꾸지 않았습니다.
+- 그림과 UI는 실행할 때 코드로 만들어서, 씬에는 카메라와 `GameRunner` 하나만 있습니다.
 
 ### 2. 수치는 코드가 아니라 표에
 체력·속도·쿨타임·공격·단계·대사·소리 크기까지 모두 csv 표에 있습니다. 기획자는 표만 고치면 됩니다.
