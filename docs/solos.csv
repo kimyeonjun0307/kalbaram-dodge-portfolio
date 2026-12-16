@@ -2,10 +2,11 @@
 # wave: 단계(waves.csv) / chunk: S = 첫 솔로, T = 두 번째 솔로 / attack: 쓰는 공격(attacks.csv)
 # mode: shuriken=표창만(음높이 따라 나오는 자리가 돎) · fire_arrow=불화살만(음에 맞춰 발사) · spiral=나선 · twin_spiral=쌍나선 · flower=꽃잎 부채 · storm=세 갈래 회오리
 # min_gap: 공격 사이 최소 간격(초). 0 = 솔로 음표마다(16분음표 다다다다) 하나씩
-id,wave,chunk,name,mode,attack,min_gap
-S1,W2,S,표창 난무,shuriken,A01,0
-S2,W3,S,불화살 비,fire_arrow,A02,0
-S3,W4,S,회오리 표창,spiral,A01,0
-S4,W4,T,쌍회오리,twin_spiral,A01,0
-S5,W5,S,꽃잎 칼날,flower,A03,0.15
-S6,W6,S,마지막 폭풍,storm,A01,0
+# extra: 솔로 동안 섞어 낼 평소 공격의 비율(0 = 솔로 공격만, 0.4 = 평소의 40%). 솔로 공격과 같은 종류는 빼고 뽑음
+id,wave,chunk,name,mode,attack,min_gap,extra
+S1,W2,S,표창 난무,shuriken,A01,0,0.4
+S2,W3,S,불화살 비,fire_arrow,A02,0,0
+S3,W4,S,회오리 표창,spiral,A01,0,0
+S4,W4,T,쌍회오리,twin_spiral,A01,0,0
+S5,W5,S,꽃잎 칼날,flower,A03,0.15,0
+S6,W6,S,마지막 폭풍,storm,A01,0,0
